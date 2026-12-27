@@ -158,7 +158,7 @@ footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
 <script>
 const SUPABASE_URL = "https://rzcfecapeirywzibsrnf.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1guS3Z5CzN1Z7Ugodm4jmw_WofXLYWu";
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 let authUser = null;
 let authProfile = null;
 const subjects=["Use of English","Mathematics","Biology","Chemistry","Physics","Economics","Government","Literature in English","Commerce","Accounting"];
