@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b50">
+<title>PrepWithAI_the_teacher | UTME Prep</title>
+<style>
+:root{--navy:#102b50;--blue:#2878d0;--amber:#f59e0b;--bg:#f4f7fb;--ink:#172437;--muted:#68778b;--line:#e3eaf2;--white:#fff;--green:#13845b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;font-weight:650}
+.primary{background:var(--blue);color:white}.dark{background:var(--navy);color:white}.light{background:#eaf2fc;color:var(--navy)}.ghost{background:transparent;color:var(--blue);padding:8px}.danger{background:#fff0ee;color:var(--red)}
+header{background:var(--navy);color:white;padding:14px max(18px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brandmark{background:white;color:var(--navy);width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:21px;font-weight:900}.brand small{display:block;color:#c9d9eb;font-size:11px;font-weight:500}
+header nav{display:flex;gap:6px;flex-wrap:wrap}header nav button{color:#eaf2fc;background:transparent;padding:9px 11px}header nav button:hover{background:#ffffff18}
+main{max-width:1160px;margin:28px auto;padding:0 18px 60px}.hero{background:linear-gradient(120deg,#102b50,#1b548d);color:white;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:8px 0 14px}.hero p{color:#dce9f7;max-width:580px}.hero-card{background:#ffffff14;border:1px solid #ffffff2c;border-radius:16px;padding:20px}.hero-card strong{font-size:30px;display:block}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--amber)}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 14px}.section-title h2{margin:0;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #18385a08}.card h3{margin:0 0 6px}.muted{color:var(--muted)}.small{font-size:12px}.subject-icon{width:42px;height:42px;border-radius:12px;background:#eaf2fc;color:var(--blue);display:grid;place-items:center;font-weight:850;margin-bottom:12px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:15px}.stat b{font-size:25px;display:block;color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}.form{max-width:470px;margin:30px auto}.field{display:block;margin:13px 0}.field span{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e1ec;border-radius:10px;padding:12px;background:white;color:var(--ink)}.field textarea{min-height:90px;resize:vertical}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#eaf2fc;color:#205b9b;font-size:11px;font-weight:800}.pill.premium{background:#fff4d8;color:#885900}.notice{background:#fff8e8;border:1px solid #f4dfaa;padding:12px;border-radius:10px;color:#70520d;font-size:13px}
+.exam-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.timer{font-weight:850;color:var(--red);font-size:21px;font-variant-numeric:tabular-nums}.options{display:grid;gap:10px;margin:18px 0}.option{border:1px solid var(--line);background:white;text-align:left;padding:14px;border-radius:12px;color:var(--ink)}.option.selected{border:2px solid var(--blue);background:#eff6ff}.option.correct{border-color:var(--green);background:#effaf5}.option.wrong{border-color:var(--red);background:#fff3f1}
+.qnav{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.qnav button{width:38px;height:38px;padding:0;background:#edf1f6;color:#46566a}.qnav button.current{background:var(--blue);color:white}.qnav button.answered{box-shadow:inset 0 -3px #13845b}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
+.hidden{display:none!important}.center{text-align:center}.bigscore{font-size:52px;font-weight:900;color:var(--navy);line-height:1.1}.empty{padding:35px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}header nav{width:100%;overflow:auto}.hero{grid-template-columns:1fr;padding:24px}.grid{grid-template-columns:1fr 1fr}.statrow{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.statrow{grid-template-columns:1fr 1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="brandmark">P</div><div>PrepWithAI_the_teacher<small>UTME preparation made smarter</small></div></div>
+  <nav id="nav">
+    <button onclick="showHome()">Home</button>
+    <button onclick="showDashboard()">Dashboard</button>
+    <button onclick="showAuth()">Sign in</button>
+    <button onclick="showAdmin()">Admin</button>
+  </nav>
+</header>
+<main>
+<section id="home">
+  <div class="hero">
+    <div><div class="eyebrow">Your UTME preparation partner</div><h1>Prepare smarter.<br>Score higher.</h1><p>Practise UTME-style questions, take timed CBT tests, review explanations and track your progress in one place.</p><button class="primary" onclick="showAuth()">Get started</button> <button class="light" onclick="startGuestPractice()">Try a sample quiz</button></div>
+    <div class="hero-card"><div class="eyebrow">Your journey starts here</div><strong>Learn. Practise. Improve.</strong><p class="small">Build confidence one question at a time.</p><div class="row"><span>CBT practice</span><span>✓</span></div><div class="row"><span>Instant results</span><span>✓</span></div><div class="row"><span>Progress tracking</span><span>✓</span></div></div>
+  </div>
+  <div class="section-title"><h2>Explore subjects</h2><span class="muted small">UTME practice</span></div>
+  <div class="grid" id="homeSubjects"></div>
+  <div class="section-title"><h2>Made for focused preparation</h2></div>
+  <div class="grid">
+    <div class="card"><div class="subject-icon">◷</div><h3>Timed CBT practice</h3><p class="muted small">Answer questions against the clock and get comfortable with exam timing.</p></div>
+    <div class="card"><div class="subject-icon">✓</div><h3>Instant results</h3><p class="muted small">See your score, review answers and understand what to improve.</p></div>
+    <div class="card"><div class="subject-icon">↗</div><h3>Track progress</h3><p class="muted small">Keep a record of your practice attempts on this device.</p></div>
+  </div>
+</section>
+
+<section id="auth" class="hidden">
+ <div class="panel form">
+  <div class="eyebrow">Student account</div><h2 id="authTitle">Create your account</h2><p class="muted small">Register to save examination results and track your preparation.</p>
+  <label class="field"><span>Full name</span><input id="name" placeholder="e.g. Ada Okafor"></label>
+  <label class="field"><span>Email address</span><input id="email" type="email" placeholder="you@example.com"></label>
+  <label class="field"><span>Password</span><input id="password" type="password" placeholder="At least 6 characters"></label>
+  <button class="primary" style="width:100%" onclick="registerStudent()">Create account</button>
+  <button class="light" style="width:100%;margin-top:8px" onclick="loginStudent()">I already have an account — Sign in</button>
+  <p class="muted small">Accounts are secured by Supabase Authentication. New students must confirm their email before signing in when email confirmation is enabled.</p>
+  <p id="authMsg" role="status"></p>
+ </div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="row"><div><div class="eyebrow">Student dashboard</div><h1 id="welcome">Welcome</h1><p class="muted">Keep practising. Every question is progress.</p></div><button class="danger" onclick="logout()">Sign out</button></div>
+ <div class="statrow">
+  <div class="stat"><span class="muted small">Practice attempts</span><b id="attemptCount">0</b></div>
+  <div class="stat"><span class="muted small">Average score</span><b id="averageScore">0%</b></div>
+  <div class="stat"><span class="muted small">Questions answered</span><b id="answeredCount">0</b></div>
+ </div>
+ <div class="section-title"><h2>Choose a subject</h2><span class="pill">UTME</span></div><div class="grid" id="dashSubjects"></div>
+ <div class="section-title"><h2>Recent attempts</h2></div><div class="panel" id="history"></div>
+</section>
+
+
+<section id="examSetup" class="hidden">
+ <div class="panel form" style="max-width:680px">
+  <div class="eyebrow">Build your practice session</div><h2 id="setupSubject">Choose your practice settings</h2>
+  <p class="muted small">Select a year and topic, then set the number of questions and time allowed.</p>
+  <label class="field"><span>Year</span><select id="setupYear"><option value="">All years</option></select></label>
+  <label class="field"><span>Topic</span><select id="setupTopic"><option value="">All topics</option></select></label>
+  <label class="field"><span>Number of questions</span><input id="setupCount" type="number" min="1" value="20"></label>
+  <label class="field"><span>Duration (minutes)</span><input id="setupMinutes" type="number" min="1" value="30"></label>
+  <button class="primary" onclick="launchConfiguredExam()">Start examination</button>
+  <button class="light" onclick="showDashboard()">Cancel</button>
+  <p class="small muted" id="setupInfo"></p>
+ </div>
+</section>
+
+<section id="exam" class="hidden">
+ <div class="panel">
+  <div class="exam-top"><div><div class="eyebrow" id="examMode">Practice mode</div><h2 id="examSubject">Mathematics</h2><span class="muted small" id="questionCount"></span></div><div class="timer" id="timer">10:00</div></div>
+  <div class="qnav" id="qnav"></div>
+  <div class="section-title"><h2 id="qtitle">Question 1</h2><span class="pill" id="qtag">UTME</span></div>
+  <p id="questionText"></p><div class="options" id="options"></div>
+  <div class="row"><button class="light" onclick="moveQuestion(-1)">Previous</button><div><button class="light" onclick="moveQuestion(1)">Next</button> <button class="primary" onclick="submitExam()">Submit</button></div></div>
+ </div>
+  <div class="notice">Practise with JAMB past questions.</div>
+</section>
+
+<section id="results" class="hidden">
+ <div class="panel center"><div class="eyebrow">Examination completed</div><h1>Your result</h1><div class="bigscore" id="score">0%</div><p class="muted" id="scoreText"></p><button class="primary" onclick="showDashboard()">Back to dashboard</button></div>
+ <div class="section-title"><h2>Answer review</h2></div><div id="review"></div>
+</section>
+
+<section id="admin" class="hidden">
+ <div class="row"><div><div class="eyebrow">Owner workspace</div><h1>Administrator</h1><p class="muted">Manage the question bank for your platform.</p></div><span class="pill premium">Administrator access</span></div>
+ <div class="notice">Questions added or imported here are saved to the shared Supabase question bank and can be accessed according to their free or premium access tier.</div>
+ <div class="panel form" style="max-width:100%">
+  <h2 id="adminFormTitle">Add a question</h2>
+  <label class="field"><span>Subject</span><select id="newSubject"></select></label>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+   <label class="field"><span>Year (e.g. 2024)</span><input id="newYear" type="number" min="1980" max="2100" placeholder="2024"></label>
+   <label class="field"><span>Topic</span><input id="newTopic" placeholder="e.g. Algebra"></label>
+  </div>
+  <label class="field"><span>Question</span><textarea id="newQuestion" placeholder="Type the question"></textarea></label>
+  <div class="grid" style="grid-template-columns:repeat(2,1fr)">
+   <label class="field"><span>Option A</span><input id="optA"></label><label class="field"><span>Option B</span><input id="optB"></label><label class="field"><span>Option C</span><input id="optC"></label><label class="field"><span>Option D</span><input id="optD"></label>
+  </div>
+  <label class="field"><span>Correct option</span><select id="correct"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+  <label class="field"><span>Explanation</span><textarea id="explanation" placeholder="Explain why the answer is correct"></textarea></label>
+  <label class="field"><span>Access tier</span><select id="tier"><option value="free">Free</option><option value="premium">Premium</option></select></label>
+  <button id="saveQuestionBtn" class="primary" onclick="addQuestion()">Save question</button> <button class="light" onclick="clearAdminForm()">Clear</button>
+  <p class="small muted">Administrator access and question storage are managed through Supabase.</p><p id="adminMsg"></p>
+ </div>
+ <div class="panel">
+  <h2>Bulk upload questions</h2>
+  <p class="muted small">Import an Excel workbook (.xlsx), CSV file (.csv), Word document (.docx) or text-based PDF (.pdf). You can also download a CSV template to see the required columns.</p>
+  <div class="row">
+   <label class="field" style="flex:1;min-width:220px"><span>Select file</span><input id="bulkFile" type="file" accept=".xlsx,.csv,.docx,.pdf"></label>
+   <div><button class="light" onclick="downloadTemplate()">Download CSV template</button></div>
+  </div>
+  <button class="primary" onclick="importBulkFile()">Preview and import</button>
+  <p id="importMsg" class="small" role="status"></p>
+  <div id="importPreview"></div>
+  <p class="small muted">Word/PDF format: use labelled question blocks (Subject:, Year:, Topic:, Question:, A:, B:, C:, D:, Correct:, Explanation:, Tier:) and separate questions with a line containing three dashes (---). Scanned/image-only PDFs need OCR and are not supported by this prototype.</p>
+ </div>
+ <div class="section-title"><h2>Question bank</h2><span class="muted small" id="bankCount"></span></div>
+ <div class="panel">
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+   <label class="field"><span>Filter subject</span><select id="filterSubject" onchange="renderBank()"><option value="">All subjects</option></select></label>
+   <label class="field"><span>Filter year</span><select id="filterYear" onchange="renderBank()"><option value="">All years</option></select></label>
+   <label class="field"><span>Filter topic</span><select id="filterTopic" onchange="renderBank()"><option value="">All topics</option></select></label>
+  </div>
+  <div id="bank"></div>
+ </div>
+</section>
+</main>
+<footer>© <span id="year"></span> PrepWithAI_the_teacher · Independent learning platform. Not affiliated with JAMB.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://rzcfecapeirywzibsrnf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1guS3Z5CzN1Z7Ugodm4jmw_WofXLYWu";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let authUser = null;
+let authProfile = null;
+const subjects=["Use of English","Mathematics","Biology","Chemistry","Physics","Economics","Government","Literature in English","Commerce","Accounting"];
+const icons=["EN","∑","BIO","CHEM","PHY","ECO","GOV","LIT","COM","ACC"];
+let questions=[];
+const seed=[
+{subject:"Mathematics",q:"If 3x + 5 = 20, find the value of x.",a:["3","5","7","10"],correct:1,explain:"Subtract 5 from both sides: 3x = 15. Divide by 3, so x = 5.",tier:"free"},
+{subject:"Mathematics",q:"Evaluate 2² + 3².",a:["10","12","13","25"],correct:2,explain:"2² = 4 and 3² = 9. Their sum is 13.",tier:"free"},
+{subject:"Use of English",q:"Choose the word nearest in meaning to 'abundant'.",a:["Scarce","Plentiful","Tiny","Weak"],correct:1,explain:"Abundant means existing in large quantities; plentiful is the closest meaning.",tier:"free"},
+{subject:"Biology",q:"Which organelle is primarily responsible for releasing energy during aerobic respiration?",a:["Ribosome","Mitochondrion","Vacuole","Golgi body"],correct:1,explain:"Mitochondria are the main sites of aerobic respiration and ATP production.",tier:"free"},
+{subject:"Chemistry",q:"What is the chemical symbol for sodium?",a:["So","S","Na","Sd"],correct:2,explain:"The symbol Na comes from the Latin name natrium.",tier:"free"},
+{subject:"Physics",q:"The SI unit of force is the ____.",a:["Joule","Watt","Newton","Pascal"],correct:2,explain:"Force is measured in newtons (N).",tier:"free"},
+{subject:"Economics",q:"The basic economic problem arises mainly because resources are ____.",a:["Unlimited","Scarce","Free","Uniform"],correct:1,explain:"Scarcity means resources are limited relative to human wants.",tier:"premium"},
+{subject:"Government",q:"A constitution is best described as ____.",a:["A party manifesto","The supreme body of laws and principles governing a state","A court judgment","A campaign speech"],correct:1,explain:"A constitution establishes the framework, powers and limits of government.",tier:"premium"}
+];
+// Questions are loaded from the shared Supabase database, not browser storage.
+function fromDbQuestion(row){return {id:row.id,subject:row.subject,year:row.year||"",topic:row.topic||"",q:row.question,a:row.options||[],correct:Number(row.correct_option),explain:row.explanation||"",tier:row.tier||"free"}}
+function toDbQuestion(q){return {subject:q.subject,year:q.year||null,topic:q.topic||null,question:q.q,options:q.a,correct_option:q.correct,explanation:q.explain||"",tier:q.tier||"free"}}
+async function loadQuestions(){
+ const {data,error}=await db.from("questions").select("*").order("created_at",{ascending:false});
+ if(error){console.error("Question bank load failed",error);return}
+ questions=(data||[]).map(fromDbQuestion);
+ renderSubjects("homeSubjects");if(current())renderSubjects("dashSubjects");
+ if(!el("admin").classList.contains("hidden"))renderBank();
+}
+function saveQuestions(){/* Supabase is the source of truth. */}
+let editingId=null, setupRequest=null;
+function current(){return authUser ? {id:authUser.id,email:authUser.email,name:authProfile?.full_name || authUser.user_metadata?.full_name || authUser.email} : null}
+function isAdmin(){return authProfile?.role === "admin"}
+let userAttempts=[];
+function attempts(){return userAttempts}
+function el(id){return document.getElementById(id)}
+function hideAll(){["home","auth","dashboard","examSetup","exam","results","admin"].forEach(x=>el(x).classList.add("hidden"))}
+function showHome(){hideAll();el("home").classList.remove("hidden");renderSubjects("homeSubjects")}
+function showAuth(){hideAll();el("auth").classList.remove("hidden");el("authMsg").textContent=""}
+function showDashboard(){if(!current()){showAuth();return}hideAll();el("dashboard").classList.remove("hidden");const u=current();el("welcome").textContent="Welcome, "+String(u.name||"Student").split(" ")[0];renderSubjects("dashSubjects");renderStats()}
+async function showAdmin(){if(!current()){showAuth();return}if(!isAdmin()){alert("Administrator access only.");showDashboard();return}hideAll();el("admin").classList.remove("hidden");el("newSubject").innerHTML=subjects.map(s=>`<option>${s}</option>`).join("");el("filterSubject").innerHTML='<option value="">All subjects</option>'+subjects.map(s=>`<option>${escapeHtml(s)}</option>`).join("");await loadQuestions();renderBank()}
+function renderSubjects(id){el(id).innerHTML=subjects.map((s,i)=>{let n=questions.filter(q=>q.subject===s).length;return `<div class="card"><div class="subject-icon">${icons[i]}</div><h3>${s}</h3><p class="muted small">${n} questions available</p><button class="light" onclick="beginExam('${s}',false)">Practise subject</button></div>`}).join("")}
+async function registerStudent(){
+ const name=el("name").value.trim(),email=el("email").value.trim(),password=el("password").value;
+ if(!name||!email||password.length<6){el("authMsg").textContent="Enter your full name, a valid email and a password of at least 6 characters.";return}
+ el("authMsg").textContent="Creating your account…";
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
+ if(error){el("authMsg").textContent=error.message;return}
+ if(!data.session){el("authMsg").textContent="Account created. Check your email and confirm your address, then return here and sign in.";return}
+ await refreshSignedInUser(data.session.user);showDashboard();
+}
+async function loginStudent(){
+ const email=el("email").value.trim(),password=el("password").value;
+ if(!email||!password){el("authMsg").textContent="Enter your email address and password.";return}
+ el("authMsg").textContent="Signing in…";
+ const {data,error}=await db.auth.signInWithPassword({email,password});
+ if(error){el("authMsg").textContent=error.message;return}
+ await refreshSignedInUser(data.user);showDashboard();
+}
+async function refreshSignedInUser(user){
+ authUser=user||null;authProfile=null;userAttempts=[];
+ if(!authUser)return;
+ const {data,error}=await db.from("profiles").select("id,full_name,role").eq("id",authUser.id).maybeSingle();
+ if(error){console.error("Could not load profile",error);return}
+ authProfile=data;
+ const {data:history,error:historyError}=await db.from("attempts").select("*").eq("user_id",authUser.id).order("created_at",{ascending:false});
+ if(historyError)console.error("Could not load examination history",historyError);
+ userAttempts=(history||[]).map(a=>({date:a.created_at,subject:a.subject,correct:a.correct_answers,total:a.total_questions,pct:a.score}));
+ await loadQuestions();
+}
+async function logout(){await db.auth.signOut();authUser=null;authProfile=null;showHome()}
+
+let exam={list:[],answers:{},index:0,seconds:600,interval:null,subject:"",guest:false};
+function startGuestPractice(){beginExam("Mathematics",true)}
+function beginExam(subject,guest){
+ if(!guest&&!current()){showAuth();return}
+ setupRequest={subject,guest};
+ const subjectQuestions=questions.filter(q=>q.subject===subject);
+ if(!subjectQuestions.length){alert("No questions are available for this subject yet.");return}
+ const years=[...new Set(subjectQuestions.map(q=>String(q.year||"")).filter(Boolean))].sort((a,b)=>b-a);
+ const topics=[...new Set(subjectQuestions.map(q=>q.topic||"").filter(Boolean))].sort();
+ el("setupSubject").textContent=subject+" practice settings";
+ el("setupYear").innerHTML='<option value="">All years</option>'+years.map(y=>`<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join("");
+ el("setupTopic").innerHTML='<option value="">All topics</option>'+topics.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+ el("setupCount").value=Math.min(20,subjectQuestions.length);
+ el("setupMinutes").value=Math.max(1,Math.ceil(Math.min(20,subjectQuestions.length)*1.5));
+ el("setupInfo").textContent=subjectQuestions.length+" questions are currently available for this subject.";
+ hideAll();el("examSetup").classList.remove("hidden");
+}
+function launchConfiguredExam(){
+ if(!setupRequest)return;
+ const {subject,guest}=setupRequest,year=el("setupYear").value,topic=el("setupTopic").value;
+ // Until real subscriptions and server-side entitlements exist, every student
+ // session (including guest practice) is restricted to Free questions.
+ let list=questions.filter(q=>q.subject===subject&&(!year||String(q.year)===year)&&(!topic||q.topic===topic)&&String(q.tier||"free").toLowerCase()!=="premium");
+ if(!list.length){alert("No Free questions match those settings. Premium questions will become available after secure subscription access is connected.");return}
+ const count=Math.max(1,Math.min(list.length,parseInt(el("setupCount").value,10)||list.length));
+ const minutes=Math.max(1,Math.min(300,parseInt(el("setupMinutes").value,10)||30));
+ list=[...list].sort(()=>Math.random()-.5).slice(0,count);
+ exam={list,answers:{},index:0,seconds:minutes*60,interval:null,subject,guest};
+ hideAll();el("exam").classList.remove("hidden");el("examSubject").textContent=subject+(year?" · "+year:"")+(topic?" · "+topic:"");
+ el("examMode").textContent=guest?"Guest sample practice":"Timed practice";el("questionCount").textContent=list.length+" questions";renderQuestion();
+ exam.interval=setInterval(()=>{exam.seconds--;el("timer").textContent=formatTime(exam.seconds);if(exam.seconds<=0)submitExam()},1000);el("timer").textContent=formatTime(exam.seconds);
+}
+function formatTime(s){return Math.floor(s/60).toString().padStart(2,"0")+":"+(s%60).toString().padStart(2,"0")}
+function renderQuestion(){const q=exam.list[exam.index];el("qtitle").textContent="Question "+(exam.index+1)+" of "+exam.list.length;el("questionText").textContent=q.q;el("options").innerHTML=q.a.map((a,i)=>`<button class="option ${exam.answers[exam.index]===i?"selected":""}" onclick="chooseAnswer(${i})"><b>${"ABCD"[i]}.</b> ${escapeHtml(a)}</button>`).join("");el("qnav").innerHTML=exam.list.map((q,i)=>`<button class="${i===exam.index?"current":""} ${exam.answers[i]!==undefined?"answered":""}" onclick="jumpQuestion(${i})">${i+1}</button>`).join("")}
+function chooseAnswer(i){exam.answers[exam.index]=i;renderQuestion()}
+function moveQuestion(d){exam.index=Math.max(0,Math.min(exam.list.length-1,exam.index+d));renderQuestion()}
+function jumpQuestion(i){exam.index=i;renderQuestion()}
+async function submitExam(){if(!exam.list.length||exam.saving)return;exam.saving=true;if(exam.interval)clearInterval(exam.interval);let correct=0;exam.list.forEach((q,i)=>{if(exam.answers[i]===q.correct)correct++});let pct=Math.round(correct/exam.list.length*100);
+ if(!exam.guest&&current()){
+  const payload={user_id:authUser.id,subject:exam.subject,correct_answers:correct,total_questions:exam.list.length,score:pct,question_ids:exam.list.map(q=>q.id),answers:exam.answers};
+  const {error}=await db.from("attempts").insert(payload);
+  if(error)console.error("Could not save examination result",error);else{userAttempts.unshift({date:new Date().toISOString(),subject:exam.subject,correct,total:exam.list.length,pct});}
+ }
+ hideAll();el("results").classList.remove("hidden");el("score").textContent=pct+"%";el("scoreText").textContent=correct+" correct out of "+exam.list.length+" questions.";el("review").innerHTML=exam.list.map((q,i)=>{let user=exam.answers[i];return `<div class="panel"><b>Q${i+1}. ${escapeHtml(q.q)}</b><p class="small">Your answer: ${user===undefined?"Not answered": "ABCD"[user]+". "+escapeHtml(q.a[user])}</p><p class="small" style="color:${user===q.correct?"var(--green)":"var(--red)"}">Correct answer: ${"ABCD"[q.correct]}. ${escapeHtml(q.a[q.correct])}</p><p class="muted small">${escapeHtml(q.explain||"No explanation has been added yet.")}</p></div>`}).join("");exam.list=[];exam.saving=false}
+function renderStats(){let mine=attempts();el("attemptCount").textContent=mine.length;el("averageScore").textContent=(mine.length?Math.round(mine.reduce((s,a)=>s+a.pct,0)/mine.length):0)+"%";el("answeredCount").textContent=mine.reduce((s,a)=>s+a.total,0);el("history").innerHTML=mine.length?`<table><thead><tr><th>Subject</th><th>Score</th><th>Date</th></tr></thead><tbody>${mine.slice(0,8).map(a=>`<tr><td>${escapeHtml(a.subject)}</td><td>${a.correct}/${a.total} (${a.pct}%)</td><td>${new Date(a.date).toLocaleDateString()}</td></tr>`).join("")}</tbody></table>`:'<div class="empty">No completed examinations yet. Choose a subject above to begin.</div>'}
+async function addQuestion(){
+ if(!isAdmin()){el("adminMsg").textContent="Administrator access required. Sign in with the owner account.";return}
+ let q=el("newQuestion").value.trim(),opts=["optA","optB","optC","optD"].map(x=>el(x).value.trim()),subject=el("newSubject").value;
+ if(!q||opts.some(x=>!x)){el("adminMsg").textContent="Complete the question and all four options.";return}
+ const record={subject,year:el("newYear").value.trim(),topic:el("newTopic").value.trim(),q,a:opts,correct:"ABCD".indexOf(el("correct").value),explain:el("explanation").value.trim(),tier:el("tier").value};
+ const dbRecord=toDbQuestion(record);
+ const result=editingId?await db.from("questions").update(dbRecord).eq("id",editingId).select().single():await db.from("questions").insert(dbRecord).select().single();
+ if(result.error){el("adminMsg").textContent="Could not save question: "+result.error.message;return}
+ if(editingId){const idx=questions.findIndex(x=>x.id===editingId);if(idx>=0)questions[idx]=fromDbQuestion(result.data);el("adminMsg").textContent="Question updated in the online question bank."}
+ else{questions.unshift(fromDbQuestion(result.data));el("adminMsg").textContent="Question saved to the online question bank."}
+ editingId=null;el("adminFormTitle").textContent="Add a question";el("saveQuestionBtn").textContent="Save question";
+ clearAdminForm();renderBank();renderSubjects("homeSubjects");renderSubjects("dashSubjects");
+}
+function clearAdminForm(){["newYear","newTopic","newQuestion","optA","optB","optC","optD","explanation"].forEach(x=>el(x).value="");el("correct").value="A";el("tier").value="free";editingId=null;el("adminFormTitle").textContent="Add a question";if(el("saveQuestionBtn"))el("saveQuestionBtn").textContent="Save question"}
+function editQuestion(i){
+ if(!isAdmin()){alert("Administrator access required.");return}
+ const q=questions[i];editingId=q.id;el("newSubject").value=q.subject;el("newYear").value=q.year||"";el("newTopic").value=q.topic||"";
+ el("newQuestion").value=q.q;["optA","optB","optC","optD"].forEach((id,j)=>el(id).value=q.a[j]||"");
+ el("correct").value="ABCD"[q.correct]||"A";el("explanation").value=q.explain||"";el("tier").value=q.tier||"free";
+ el("adminFormTitle").textContent="Edit question";el("saveQuestionBtn").textContent="Update question";window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderBank(){
+ const fs=el("filterSubject").value,fy=el("filterYear").value,ft=el("filterTopic").value;
+ const years=[...new Set(questions.map(q=>String(q.year||"")).filter(Boolean))].sort((a,b)=>b-a);
+ const topics=[...new Set(questions.map(q=>q.topic||"").filter(Boolean))].sort();
+ const oldY=fy,oldT=ft;
+ el("filterYear").innerHTML='<option value="">All years</option>'+years.map(y=>`<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join("");el("filterYear").value=oldY;
+ el("filterTopic").innerHTML='<option value="">All topics</option>'+topics.map(t=>`<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");el("filterTopic").value=oldT;
+ const rows=questions.map((q,i)=>({q,i})).filter(x=>(!fs||x.q.subject===fs)&&(!fy||String(x.q.year)===fy)&&(!ft||x.q.topic===ft));
+ el("bankCount").textContent=rows.length+" of "+questions.length+" questions";
+ el("bank").innerHTML=rows.length?`<div style="overflow-x:auto"><table><thead><tr><th>Subject</th><th>Year</th><th>Topic</th><th>Question</th><th>Tier</th><th>Actions</th></tr></thead><tbody>${rows.map(({q,i})=>`<tr><td>${escapeHtml(q.subject)}</td><td>${escapeHtml(q.year||"—")}</td><td>${escapeHtml(q.topic||"—")}</td><td>${escapeHtml(q.q.slice(0,65))}</td><td>${escapeHtml(q.tier||"free")}</td><td><button class="light" onclick="editQuestion(${i})">Edit</button> <button class="danger" onclick="deleteQuestion(${i})">Delete</button></td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">No questions match these filters.</div>';
+}
+async function deleteQuestion(i){if(!isAdmin()){alert("Administrator access required.");return}if(confirm("Delete this question from the shared online bank?")){const id=questions[i].id;const {error}=await db.from("questions").delete().eq("id",id);if(error){alert("Could not delete question: "+error.message);return}questions.splice(i,1);renderBank();renderSubjects("homeSubjects");renderSubjects("dashSubjects")}}
+function downloadTemplate(){
+ const headers=["subject","year","topic","question","optionA","optionB","optionC","optionD","correct","explanation","tier"];
+ const sample=["Mathematics","2024","Algebra","Solve 2x = 10.","2","5","8","10","B","Divide both sides by 2.","free"];
+ const csv=[headers,sample].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="PrepWithAI_question_template.csv";a.click();URL.revokeObjectURL(url);
+}
+function parseCSV(text){
+ const rows=[];let row=[],field="",quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1];if(c==='"'&&quoted&&n==='"'){field+='"';i++}else if(c==='"'){quoted=!quoted}else if(c===","&&!quoted){row.push(field);field=""}else if((c==="\n"||c==="\r")&&!quoted){if(c==="\r"&&n==="\n")i++;row.push(field);if(row.some(v=>v.trim()))rows.push(row);row=[];field=""}else field+=c}
+ row.push(field);if(row.some(v=>v.trim()))rows.push(row);return rows;
+}
+function normalizeImported(obj){
+ const get=(...keys)=>{for(const k of keys){const v=obj[k.toLowerCase()];if(v!==undefined&&v!==null&&String(v).trim()!=="")return String(v).trim()}return ""};
+ const correct=get("correct","answer").toUpperCase().replace(/[^ABCD]/g,"").charAt(0);
+ const a=[get("optiona","a"),get("optionb","b"),get("optionc","c"),get("optiond","d")];
+ if(!get("subject")||!get("question","q")||a.some(x=>!x)||!"ABCD".includes(correct))return null;
+ return {id:"q"+Date.now()+"_"+Math.random().toString(36).slice(2,8),subject:get("subject"),year:get("year"),topic:get("topic"),q:get("question","q"),a,correct:"ABCD".indexOf(correct),explain:get("explanation"),tier:get("tier").toLowerCase()==="premium"?"premium":"free"};
+}
+function rowsToQuestions(rows){
+ if(!rows.length)return [];
+ const headers=rows[0].map(h=>String(h).trim().toLowerCase().replace(/[^a-z]/g,""));
+ return rows.slice(1).map(row=>{const obj={};headers.forEach((h,i)=>obj[h]=row[i]||"");return normalizeImported(obj)}).filter(Boolean);
+}
+function loadScript(src){
+ return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=resolve;s.onerror=()=>reject(new Error("Could not load a file reader library. Check your internet connection and try again."));document.head.appendChild(s)});
+}
+async function importBulkFile(){
+ if(!isAdmin()){el("importMsg").textContent="Administrator access required.";return}
+ const file=el("bulkFile").files[0];if(!file){el("importMsg").textContent="Choose an Excel, CSV, Word or PDF file first.";return}
+ el("importMsg").textContent="Reading file…";el("importPreview").innerHTML="";
+ try{
+  const ext=file.name.split(".").pop().toLowerCase();let imported=[];
+  if(ext==="csv"){imported=rowsToQuestions(parseCSV(await file.text()))}
+  else if(ext==="xlsx"){
+   if(!window.XLSX)await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+   const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});const sheet=wb.Sheets[wb.SheetNames[0]];imported=rowsToQuestions(XLSX.utils.sheet_to_json(sheet,{header:1,defval:""}));
+  }else if(ext==="docx"){
+   if(!window.mammoth)await loadScript("https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js");
+   const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});imported=parseLabelledBlocks(result.value);
+  }else if(ext==="pdf"){
+   if(!window.pdfjsLib)await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+   pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+   const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let txt="";
+   for(let p=1;p<=doc.numPages;p++){const page=await doc.getPage(p),content=await page.getTextContent();let lastY=null,line="";for(const item of content.items){const y=Math.round(item.transform[5]);if(lastY!==null&&Math.abs(y-lastY)>3){txt+=line+"\n";line=""}line+=(line?" ":"")+item.str;lastY=y}txt+=line+"\n"}
+   imported=parseLabelledBlocks(txt);
+  }else throw new Error("Unsupported file type. Choose .xlsx, .csv, .docx or .pdf.");
+  if(!imported.length){el("importMsg").textContent="No valid questions found. Check the template and required fields.";return}
+  window.pendingImport=imported;
+  el("importMsg").textContent=imported.length+" valid questions found. Review the preview, then confirm.";
+  el("importPreview").innerHTML=`<p><b>Preview (first 5 questions)</b></p><ol>${imported.slice(0,5).map(q=>`<li><b>${escapeHtml(q.subject)} · ${escapeHtml(q.year||"No year")} · ${escapeHtml(q.topic||"No topic")}</b><br>${escapeHtml(q.q)}</li>`).join("")}</ol><button class="primary" onclick="confirmBulkImport()">Confirm import of ${imported.length} questions</button> <button class="light" onclick="cancelBulkImport()">Cancel</button>`;
+ }catch(err){el("importMsg").textContent=err.message||"Could not read this file."}
+}
+function parseLabelledBlocks(text){
+ const blocks=String(text).replace(/\r/g,"").split(/\n\s*---\s*\n/);const out=[];
+ for(const block of blocks){const obj={};let current="";for(const line of block.split("\n")){const m=line.match(/^\s*(Subject|Year|Topic|Question|A|B|C|D|Correct|Explanation|Tier)\s*:\s*(.*)$/i);if(m){current=m[1].toLowerCase();obj[current]=m[2].trim()}else if(current&&line.trim()){obj[current]+=" "+line.trim()}}
+ const q=normalizeImported(obj);if(q)out.push(q)}
+ return out;
+}
+async function confirmBulkImport(){
+ if(!window.pendingImport){alert("No file is waiting. Tap Preview and import again.");return}
+ if(!isAdmin()){alert("Your admin sign-in wasn't detected. Sign out, sign in and try again.");return}
+ alert("Upload starting. Tap OK and wait for the next message.");
+ el("importMsg").textContent="Uploading questions to the online bank…";const payload=window.pendingImport.map(toDbQuestion);const {data,error}=await db.from("questions").insert(payload).select();if(error){el("importMsg").textContent="Import failed: "+error.message;alert("Import failed: "+error.message);return}const n=data.length;questions.unshift(...data.map(fromDbQuestion));window.pendingImport=null;el("importPreview").innerHTML="";el("importMsg").textContent=n+" questions imported successfully to the online question bank.";alert(n+" questions imported.");el("bulkFile").value="";renderBank();renderSubjects("homeSubjects");renderSubjects("dashSubjects")}
+function cancelBulkImport(){window.pendingImport=null;el("importPreview").innerHTML="";el("importMsg").textContent="Import cancelled."}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+el("year").textContent=new Date().getFullYear();
+showHome();
+(async()=>{const {data}=await db.auth.getSession();if(data.session){await refreshSignedInUser(data.session.user);showDashboard()}else{await loadQuestions()}})();
+db.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{if(session){await refreshSignedInUser(session.user)}else{authUser=null;authProfile=null;userAttempts=[];await loadQuestions()}},0)});
+</script>
+</body></html>
